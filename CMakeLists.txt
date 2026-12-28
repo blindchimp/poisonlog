@@ -47,10 +47,19 @@ target_link_libraries(poisonlog_core PUBLIC
 
 qt_add_executable(poisonlog src/main.cpp)
 
+# Keep the QML module out of the build root: its default directory is
+# "<build>/PoisonLog", which collides case-insensitively with the executable
+# target "poisonlog" on macOS.
+set_source_files_properties(qml/Theme.qml PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+)
+
 qt_add_qml_module(poisonlog
     URI PoisonLog
     VERSION 1.0
+    OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml/PoisonLog"
     QML_FILES
+        qml/Theme.qml
         qml/Main.qml
         qml/MapSetupPage.qml
         qml/MapCanvas.qml

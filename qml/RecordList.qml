@@ -14,9 +14,9 @@ Frame {
     padding: 0
 
     background: Rectangle {
-        color: "#ffffff"
+        color: Theme.panelBg
         radius: 8
-        border.color: "#dfe6e1"
+        border.color: Theme.border
     }
 
     ColumnLayout {
@@ -30,14 +30,14 @@ Frame {
                 text: "Records"
                 font.pixelSize: 18
                 font.bold: true
-                color: "#24382a"
+                color: Theme.textPrimary
             }
             Item {
                 Layout.fillWidth: true
             }
             Label {
                 text: App.recordCount
-                color: "#6a7b6e"
+                color: Theme.textMuted
             }
         }
 
@@ -45,7 +45,7 @@ Frame {
             Layout.fillWidth: true
             text: "Newest first"
             font.pixelSize: 11
-            color: "#87968b"
+            color: Theme.textMuted
         }
 
         ListView {
@@ -65,8 +65,8 @@ Frame {
 
                 background: Rectangle {
                     radius: 6
-                    color: delegate.highlighted ? "#e3f1e6"
-                         : delegate.hovered ? "#f4f7f5" : "transparent"
+                    color: delegate.highlighted ? Theme.listSelectedBg
+                         : delegate.hovered ? Theme.listHoverBg : "transparent"
                 }
 
                 contentItem: Item {
@@ -96,7 +96,7 @@ Frame {
                             text: (model.date || "") + "   " + (model.tag || "")
                             font.pixelSize: 13
                             font.bold: true
-                            color: "#2c3e30"
+                            color: Theme.textPrimary
                             elide: Text.ElideRight
                         }
 
@@ -106,7 +106,7 @@ Frame {
                                   ? model.notes.replace(/\n/g, " ")
                                   : "No notes"
                             font.pixelSize: 12
-                            color: "#6c7c70"
+                            color: Theme.textSecondary
                             elide: Text.ElideRight
                             maximumLineCount: 2
                             wrapMode: Text.WordWrap
@@ -122,7 +122,7 @@ Frame {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 text: "Saved treatments will appear here."
-                color: "#94a197"
+                color: Theme.textMuted
             }
         }
     }

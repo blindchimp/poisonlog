@@ -74,7 +74,7 @@ Item {
             text: "Set up the property map"
             font.pixelSize: 26
             font.bold: true
-            color: "#1b5e20"
+            color: Theme.accentText
         }
 
         Label {
@@ -82,7 +82,7 @@ Item {
             text: "Search for the property address, then drag the USGS aerial image so the main structure sits under the crosshair. "
                   + "The default square is about one acre; use +/− to zoom, then save the image."
             wrapMode: Text.WordWrap
-            color: "#4b5f50"
+            color: Theme.textSecondary
         }
 
         RowLayout {
@@ -228,8 +228,8 @@ Item {
                 width: Math.min(parent.width, 520)
                 height: 110
                 radius: 8
-                color: "#eef2ef"
-                border.color: "#cfd9d1"
+                color: Theme.cardBg
+                border.color: Theme.border
 
                 Label {
                     anchors.centerIn: parent
@@ -237,7 +237,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     text: "Search for an address to load the map."
-                    color: "#5b6d5f"
+                    color: Theme.textSecondary
                 }
             }
         }
@@ -251,7 +251,7 @@ Item {
                 text: page.hasCenter ? page.chosenAddress : ""
                 elide: Text.ElideRight
                 maximumLineCount: 1
-                color: "#3f5545"
+                color: Theme.textPrimary
             }
 
             Label {
@@ -259,7 +259,7 @@ Item {
                 text: canvas.centerLat.toFixed(5) + ", " + canvas.centerLon.toFixed(5)
                 font.family: "monospace"
                 font.pixelSize: 11
-                color: "#68796c"
+                color: Theme.textMuted
             }
 
             BusyIndicator {
@@ -280,7 +280,7 @@ Item {
             Layout.fillWidth: true
             visible: App.errorMessage.length > 0
             text: App.errorMessage
-            color: "#b71c1c"
+            color: Theme.errorText
             wrapMode: Text.WordWrap
         }
 
@@ -288,7 +288,7 @@ Item {
             Layout.fillWidth: true
             visible: App.errorMessage.length === 0 && App.statusMessage.length > 0
             text: App.statusMessage
-            color: "#5b6d5f"
+            color: Theme.textMuted
             elide: Text.ElideRight
         }
     }

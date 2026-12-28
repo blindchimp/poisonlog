@@ -18,18 +18,44 @@ ApplicationWindow {
     minimumHeight: 720
     visible: true
     title: "Poison Log"
-    color: "#f2f5f3"
+    color: Theme.windowBg
+
+    palette.window: Theme.windowBg
+    palette.windowText: Theme.textPrimary
+    palette.base: Theme.inputBg
+    palette.alternateBase: Theme.cardBg
+    palette.text: Theme.textPrimary
+    palette.placeholderText: Theme.placeholderText
+    palette.button: Theme.buttonBg
+    palette.buttonText: Theme.buttonText
+    palette.brightText: Theme.textOnAccent
+    palette.highlight: Theme.accent
+    palette.highlightedText: Theme.textOnAccent
+    palette.light: Theme.border
+    palette.midlight: Theme.cardBg
+    palette.mid: Theme.border
+    palette.dark: Theme.borderStrong
+    palette.shadow: Theme.shadow
+    palette.toolTipBase: Theme.tooltipBg
+    palette.toolTipText: Theme.tooltipText
+    palette.disabled.windowText: Theme.textDisabled
+    palette.disabled.text: Theme.textDisabled
+    palette.disabled.buttonText: Theme.buttonDisabledText
+    palette.disabled.button: Theme.buttonDisabledBg
+    palette.disabled.base: Theme.cardBg
+    palette.disabled.highlight: Theme.buttonDisabledBg
+    palette.disabled.highlightedText: Theme.buttonDisabledText
 
     header: ToolBar {
         visible: App.hasMap
 
         background: Rectangle {
-            color: "#eef3ef"
+            color: Theme.toolbarBg
             Rectangle {
                 width: parent.width
                 height: 1
                 anchors.bottom: parent.bottom
-                color: "#d7e0d9"
+                color: Theme.divider
             }
         }
 
@@ -43,20 +69,20 @@ ApplicationWindow {
                 text: "Poison Log"
                 font.pixelSize: 20
                 font.bold: true
-                color: "#1b5e20"
+                color: Theme.accentText
             }
 
             Rectangle {
                 Layout.preferredWidth: 1
                 Layout.preferredHeight: 24
-                color: "#d7e0d9"
+                color: Theme.divider
             }
 
             Label {
                 Layout.maximumWidth: 460
                 text: App.mapAddress
                 elide: Text.ElideRight
-                color: "#4a5d4f"
+                color: Theme.textSecondary
             }
 
             Item {
@@ -66,7 +92,7 @@ ApplicationWindow {
             Label {
                 Layout.maximumWidth: 320
                 text: App.errorMessage.length > 0 ? App.errorMessage : App.statusMessage
-                color: App.errorMessage.length > 0 ? "#b71c1c" : "#647568"
+                color: App.errorMessage.length > 0 ? Theme.errorText : Theme.textMuted
                 font.pixelSize: 12
                 elide: Text.ElideRight
             }
@@ -186,7 +212,7 @@ ApplicationWindow {
                       "ready to be copied to another machine."
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
-                color: "#53645a"
+                color: Theme.textSecondary
             }
 
             RowLayout {

@@ -19,9 +19,9 @@ Frame {
     ]
 
     background: Rectangle {
-        color: "#ffffff"
+        color: Theme.panelBg
         radius: 8
-        border.color: "#dfe6e1"
+        border.color: Theme.border
     }
 
     ColumnLayout {
@@ -37,7 +37,7 @@ Frame {
                     : "Saved treatment"
                 font.pixelSize: 18
                 font.bold: true
-                color: "#24382a"
+                color: Theme.textPrimary
             }
             Item {
                 Layout.fillWidth: true
@@ -45,13 +45,13 @@ Frame {
             Label {
                 visible: App.mode === "draft"
                 text: "Draft"
-                color: "#6b7c70"
+                color: Theme.textMuted
                 font.pixelSize: 11
             }
             Label {
                 visible: App.mode === "record-edit"
                 text: "Unsaved edits"
-                color: "#b71c1c"
+                color: Theme.errorText
                 font.pixelSize: 11
             }
         }
@@ -92,7 +92,7 @@ Frame {
                     Label {
                         text: "Date"
                         Layout.preferredWidth: 48
-                        color: "#44554a"
+                        color: Theme.textSecondary
                     }
                     TextField {
                         id: dateField
@@ -121,7 +121,7 @@ Frame {
                     Label {
                         text: "Tag"
                         Layout.preferredWidth: 48
-                        color: "#44554a"
+                        color: Theme.textSecondary
                     }
                     TextField {
                         id: tagField
@@ -138,7 +138,7 @@ Frame {
 
                 Label {
                     text: "Color for new rectangles"
-                    color: "#44554a"
+                    color: Theme.textSecondary
                 }
 
                 Flow {
@@ -154,7 +154,7 @@ Frame {
                             color: modelData
                             border.width: App.draftColor.toLowerCase() === modelData ? 3 : 1
                             border.color: App.draftColor.toLowerCase() === modelData
-                                          ? "#263238" : "#ffffff"
+                                          ? Theme.swatchSelectedBorder : Theme.swatchUnselectedBorder
 
                             MouseArea {
                                 anchors.fill: parent
@@ -167,7 +167,7 @@ Frame {
                 Label {
                     Layout.topMargin: 4
                     text: "Notes — what was applied, how much, and any other details"
-                    color: "#44554a"
+                    color: Theme.textSecondary
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
@@ -197,7 +197,7 @@ Frame {
 
                     Label {
                         text: App.rectangleCount + " rectangle(s)"
-                        color: "#5e7064"
+                        color: Theme.textMuted
                     }
                     Item {
                         Layout.fillWidth: true
@@ -213,7 +213,7 @@ Frame {
                     Layout.fillWidth: true
                     text: "Drag on the map to draw a rectangle. Drag a rectangle to move it, "
                           + "or its lower-right corner to resize it."
-                    color: "#849287"
+                    color: Theme.textMuted
                     font.pixelSize: 11
                     wrapMode: Text.WordWrap
                 }
@@ -235,7 +235,7 @@ Frame {
                 Label {
                     Layout.fillWidth: true
                     text: "Changes are saved automatically."
-                    color: "#849287"
+                    color: Theme.textMuted
                     font.pixelSize: 11
                     horizontalAlignment: Text.AlignHCenter
                 }
@@ -262,18 +262,18 @@ Frame {
                         text: App.viewedRecord.tag || ""
                         font.pixelSize: 17
                         font.bold: true
-                        color: "#24382a"
+                        color: Theme.textPrimary
                         elide: Text.ElideRight
                     }
                     Label {
                         text: App.viewedRecord.date || ""
-                        color: "#5e7064"
+                        color: Theme.textMuted
                     }
                 }
 
                 Label {
                     text: "Notes"
-                    color: "#44554a"
+                    color: Theme.textSecondary
                 }
 
                 ScrollView {
@@ -294,7 +294,7 @@ Frame {
                     Layout.fillWidth: true
                     visible: App.draftHasContent
                     text: "Your unfinished draft is still saved."
-                    color: "#6b7c70"
+                    color: Theme.textMuted
                     font.pixelSize: 11
                     wrapMode: Text.WordWrap
                 }
@@ -348,7 +348,7 @@ Frame {
                     Label {
                         text: "Date"
                         Layout.preferredWidth: 48
-                        color: "#44554a"
+                        color: Theme.textSecondary
                     }
                     TextField {
                         id: editDateField
@@ -377,7 +377,7 @@ Frame {
                     Label {
                         text: "Tag"
                         Layout.preferredWidth: 48
-                        color: "#44554a"
+                        color: Theme.textSecondary
                     }
                     TextField {
                         id: editTagField
@@ -394,7 +394,7 @@ Frame {
 
                 Label {
                     text: "Color for new rectangles"
-                    color: "#44554a"
+                    color: Theme.textSecondary
                 }
 
                 Flow {
@@ -410,7 +410,7 @@ Frame {
                             color: modelData
                             border.width: App.editColor.toLowerCase() === modelData ? 3 : 1
                             border.color: App.editColor.toLowerCase() === modelData
-                                          ? "#263238" : "#ffffff"
+                                          ? Theme.swatchSelectedBorder : Theme.swatchUnselectedBorder
 
                             MouseArea {
                                 anchors.fill: parent
@@ -423,7 +423,7 @@ Frame {
                 Label {
                     Layout.topMargin: 4
                     text: "Notes — what was applied, how much, and any other details"
-                    color: "#44554a"
+                    color: Theme.textSecondary
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
@@ -453,7 +453,7 @@ Frame {
 
                     Label {
                         text: App.rectangleCount + " rectangle(s)"
-                        color: "#5e7064"
+                        color: Theme.textMuted
                     }
                     Item {
                         Layout.fillWidth: true
@@ -469,7 +469,7 @@ Frame {
                     Layout.fillWidth: true
                     text: "Drag on the map to draw a rectangle. Drag a rectangle to move it, "
                           + "or its lower-right corner to resize it."
-                    color: "#849287"
+                    color: Theme.textMuted
                     font.pixelSize: 11
                     wrapMode: Text.WordWrap
                 }
@@ -494,7 +494,7 @@ Frame {
                 Label {
                     Layout.fillWidth: true
                     text: "Unsaved edits are forgotten if you cancel or save elsewhere."
-                    color: "#849287"
+                    color: Theme.textMuted
                     font.pixelSize: 11
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -506,7 +506,7 @@ Frame {
             Layout.fillWidth: true
             visible: App.errorMessage.length > 0
             text: App.errorMessage
-            color: "#b71c1c"
+            color: Theme.errorText
             wrapMode: Text.WordWrap
             font.pixelSize: 12
         }

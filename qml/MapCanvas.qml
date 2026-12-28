@@ -5,6 +5,7 @@
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import QtQuick
+import PoisonLog 1.0
 
 Item {
     id: root
@@ -192,14 +193,14 @@ Item {
         width: attributionText.implicitWidth + 10
         height: attributionText.implicitHeight + 4
         radius: 2
-        color: "#e6ffffff"
+        color: Theme.mapOverlayBg
 
         Text {
             id: attributionText
             anchors.centerIn: parent
             text: root.attribution
             font.pixelSize: 10
-            color: "#304437"
+            color: Theme.mapOverlayText
         }
     }
 }

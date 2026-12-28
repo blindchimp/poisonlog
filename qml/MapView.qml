@@ -23,7 +23,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 8
-        color: "#26342b"
+        color: Theme.mapFrameBg
     }
 
     Image {
@@ -288,14 +288,14 @@ Item {
         width: attribution.implicitWidth + 10
         height: attribution.implicitHeight + 4
         radius: 2
-        color: "#e6ffffff"
+        color: Theme.mapOverlayBg
 
         Text {
             id: attribution
             anchors.centerIn: parent
             text: App.mapAttribution
             font.pixelSize: 10
-            color: "#304437"
+            color: Theme.mapOverlayText
         }
     }
 }
